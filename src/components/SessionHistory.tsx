@@ -18,11 +18,11 @@ export function SessionHistory({ entries, onClear }: SessionHistoryProps) {
       <div className="glass-subtle rounded-2xl p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <History className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+            <History className="h-4 w-4 text-red-400" aria-hidden="true" />
             <h3 className="text-sm font-semibold text-white">
               Current Session Activity
             </h3>
-            <span className="rounded-full bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+            <span className="rounded-full bg-neutral-800 px-2 py-0.5 font-mono text-[10px] text-neutral-400">
               In-Memory Only
             </span>
           </div>
@@ -30,18 +30,18 @@ export function SessionHistory({ entries, onClear }: SessionHistoryProps) {
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs text-slate-400 transition hover:bg-slate-800/80 hover:text-rose-300"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs text-neutral-400 transition hover:bg-neutral-800/80 hover:text-red-300"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             Clear
           </button>
         </div>
 
-        <p className="mb-3 text-[11px] text-slate-400">
+        <p className="mb-3 text-[11px] text-neutral-400">
           No passwords, keys, or file contents are recorded. This list vanishes immediately when you refresh or close the tab.
         </p>
 
-        <div className="divide-y divide-slate-800/80">
+        <div className="divide-y divide-neutral-800/80">
           {entries.map((entry) => (
             <div
               key={entry.id}
@@ -51,8 +51,8 @@ export function SessionHistory({ entries, onClear }: SessionHistoryProps) {
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
                     entry.action === 'encrypt'
-                      ? 'border-cyan-400/30 bg-cyan-500/12 text-cyan-300'
-                      : 'border-purple-400/30 bg-purple-500/12 text-purple-300'
+                      ? 'border-red-400/30 bg-red-500/12 text-red-400'
+                      : 'border-neutral-500/40 bg-neutral-500/12 text-neutral-200'
                   }`}
                 >
                   {entry.action === 'encrypt' ? (
@@ -62,10 +62,10 @@ export function SessionHistory({ entries, onClear }: SessionHistoryProps) {
                   )}
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate font-mono font-medium text-slate-200 max-w-[260px] sm:max-w-md" title={entry.displayName}>
+                  <div className="truncate font-mono font-medium text-neutral-200 max-w-[260px] sm:max-w-md" title={entry.displayName}>
                     {entry.displayName}
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-[11px] text-neutral-400">
                     {entry.action === 'encrypt' ? 'Encrypted' : 'Decrypted'} ·{' '}
                     {formatBytes(entry.sizeBytes)} → {formatBytes(entry.resultSizeBytes)} ·{' '}
                     {entry.iterations.toLocaleString()} rounds
@@ -73,7 +73,7 @@ export function SessionHistory({ entries, onClear }: SessionHistoryProps) {
                 </div>
               </div>
 
-              <span className="shrink-0 font-mono text-[11px] text-slate-500">
+              <span className="shrink-0 font-mono text-[11px] text-neutral-500">
                 {entry.timestamp}
               </span>
             </div>

@@ -60,17 +60,17 @@ const LARGE_FILE_ADVISORY_BYTES = 250 * 1024 * 1024;
 function CategoryIcon({ category }: { category: string }) {
   switch (category) {
     case 'Image':
-      return <FileImage className="h-5 w-5 text-cyan-300" aria-hidden="true" />;
+      return <FileImage className="h-5 w-5 text-red-400" aria-hidden="true" />;
     case 'Video':
-      return <FileVideo className="h-5 w-5 text-purple-300" aria-hidden="true" />;
+      return <FileVideo className="h-5 w-5 text-red-400" aria-hidden="true" />;
     case 'Archive':
       return <FileArchive className="h-5 w-5 text-amber-300" aria-hidden="true" />;
     case 'PDF Document':
     case 'Office Document':
     case 'Text / Code':
-      return <FileText className="h-5 w-5 text-blue-300" aria-hidden="true" />;
+      return <FileText className="h-5 w-5 text-neutral-300" aria-hidden="true" />;
     default:
-      return <FileIcon className="h-5 w-5 text-slate-300" aria-hidden="true" />;
+      return <FileIcon className="h-5 w-5 text-neutral-300" aria-hidden="true" />;
   }
 }
 
@@ -242,10 +242,10 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
   };
 
   const strengthColors = [
-    'bg-rose-500',
+    'bg-red-500',
     'bg-orange-500',
     'bg-amber-400',
-    'bg-cyan-400',
+    'bg-lime-400',
     'bg-emerald-400',
   ];
 
@@ -253,15 +253,15 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-200">
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-red-400/30 bg-red-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-red-300">
             <Lock className="h-3 w-3" aria-hidden="true" />
             AES-256-GCM Encryption
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Encrypt a File
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Lock any file inside a tamper-evident <span className="font-mono text-cyan-300">.svault</span> container directly in your browser.
+          <p className="mt-1 text-sm text-neutral-400">
+            Lock any file inside a tamper-evident <span className="font-mono text-red-400">.svault</span> container directly in your browser.
           </p>
         </div>
 
@@ -269,7 +269,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-medium text-slate-200"
+            className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-medium text-neutral-200"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset
@@ -290,15 +290,15 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
         ) : (
           <div className="space-y-6">
             {/* Selected File Summary */}
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-700/70 bg-slate-950/55 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 rounded-2xl border border-neutral-700/70 bg-neutral-950/55 p-4 sm:flex-row sm:items-center">
               {previewUrl.url ? (
                 <img
                   src={previewUrl.url}
                   alt="Selected file preview"
-                  className="h-16 w-16 shrink-0 rounded-xl border border-slate-700/80 object-cover"
+                  className="h-16 w-16 shrink-0 rounded-xl border border-neutral-700/80 object-cover"
                 />
               ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-red-500/10">
                   <CategoryIcon category={fileCategory} />
                 </div>
               )}
@@ -307,8 +307,8 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                 <div className="truncate text-sm font-semibold text-white sm:text-base" title={selectedFile.name}>
                   {selectedFile.name}
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-400">
-                  <span className="text-cyan-300">{formatBytes(selectedFile.size)}</span>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-neutral-400">
+                  <span className="text-red-400">{formatBytes(selectedFile.size)}</span>
                   <span>·</span>
                   <span>{fileCategory}</span>
                   <span>·</span>
@@ -322,7 +322,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="btn-secondary shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-300"
+                  className="btn-secondary shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium text-neutral-300"
                 >
                   Change File
                 </button>
@@ -330,8 +330,8 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
             </div>
 
             {selectedFile.size === 0 && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-blue-400/25 bg-blue-500/10 p-3 text-xs text-blue-200">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-neutral-400/25 bg-neutral-500/10 p-3 text-xs text-neutral-200">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-neutral-300" aria-hidden="true" />
                 <span>
                   This file is 0 bytes (empty). SecureVault still encrypts and authenticates its metadata and an empty AES-256-GCM chunk so tampering is detected.
                 </span>
@@ -350,22 +350,22 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
             {/* Password Mode & Parameters (hidden once complete to keep focus on result) */}
             {!result && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-700/60 bg-slate-950/40 p-4 sm:p-5">
+                <div className="rounded-2xl border border-neutral-700/60 bg-neutral-950/40 p-4 sm:p-5">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                      <KeyRound className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                    <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-300">
+                      <KeyRound className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
                       Encryption Password
                     </span>
 
-                    <div className="inline-flex rounded-lg border border-slate-700/80 bg-slate-900/80 p-0.5">
+                    <div className="inline-flex rounded-lg border border-neutral-700/80 bg-neutral-900/80 p-0.5">
                       <button
                         type="button"
                         disabled={isEncrypting}
                         onClick={() => setPasswordMode('auto')}
                         className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
                           passwordMode === 'auto'
-                            ? 'bg-cyan-500/20 text-cyan-200'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-red-500/20 text-red-300'
+                            : 'text-neutral-400 hover:text-white'
                         }`}
                       >
                         <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -377,8 +377,8 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                         onClick={() => setPasswordMode('custom')}
                         className={`rounded-md px-3 py-1 text-xs font-medium transition ${
                           passwordMode === 'custom'
-                            ? 'bg-cyan-500/20 text-cyan-200'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-red-500/20 text-red-300'
+                            : 'text-neutral-400 hover:text-white'
                         }`}
                       >
                         Custom Password
@@ -388,13 +388,13 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
 
                   {passwordMode === 'auto' ? (
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                      <p className="text-xs leading-relaxed text-slate-400">
+                      <p className="text-xs leading-relaxed text-neutral-400">
                         A cryptographically secure random password will be generated using{' '}
-                        <code className="font-mono text-cyan-300">crypto.getRandomValues()</code>{' '}
-                        when you click <strong className="text-slate-200">Encrypt File</strong>.
+                        <code className="font-mono text-red-400">crypto.getRandomValues()</code>{' '}
+                        when you click <strong className="text-neutral-200">Encrypt File</strong>.
                       </p>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-xs text-slate-400">Length:</span>
+                        <span className="text-xs text-neutral-400">Length:</span>
                         {[20, 24, 32].map((len) => (
                           <button
                             key={len}
@@ -403,8 +403,8 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                             onClick={() => setGeneratedLength(len)}
                             className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition ${
                               generatedLength === len
-                                ? 'border-cyan-400/60 bg-cyan-500/18 text-cyan-200'
-                                : 'border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-white'
+                                ? 'border-red-400/60 bg-red-500/18 text-red-300'
+                                : 'border-neutral-700/80 bg-neutral-900/60 text-neutral-400 hover:text-white'
                             }`}
                           >
                             {len}
@@ -423,13 +423,13 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                           placeholder="Enter a strong password (min 8 chars, 12+ recommended)"
                           autoComplete="new-password"
                           spellCheck={false}
-                          className="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 py-3 pl-4 pr-12 font-mono text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                          className="w-full rounded-xl border border-neutral-700/80 bg-neutral-900/80 py-3 pl-4 pr-12 font-mono text-sm text-white placeholder-neutral-500 transition focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/25"
                         />
                         <button
                           type="button"
                           onClick={() => setShowCustomPassword((v) => !v)}
                           aria-label={showCustomPassword ? 'Hide password' : 'Show password'}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-neutral-400 transition hover:bg-neutral-800 hover:text-white"
                         >
                           {showCustomPassword ? (
                             <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -442,13 +442,13 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                       {/* Strength Meter */}
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-slate-400">
+                          <span className="text-neutral-400">
                             Strength:{' '}
-                            <span className="font-semibold text-slate-200">
+                            <span className="font-semibold text-neutral-200">
                               {customStrength.label}
                             </span>
                           </span>
-                          <span className="font-mono text-slate-400">
+                          <span className="font-mono text-neutral-400">
                             ~{customStrength.entropyBits} bits entropy
                           </span>
                         </div>
@@ -459,7 +459,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                               className={`h-1.5 rounded-full transition-colors ${
                                 customPassword.length > 0 && step <= customStrength.score
                                   ? strengthColors[customStrength.score]
-                                  : 'bg-slate-800'
+                                  : 'bg-neutral-800'
                               }`}
                             />
                           ))}
@@ -470,18 +470,18 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                 </div>
 
                 {/* Advanced PBKDF2 Parameters */}
-                <div className="rounded-2xl border border-slate-700/60 bg-slate-950/35">
+                <div className="rounded-2xl border border-neutral-700/60 bg-neutral-950/35">
                   <button
                     type="button"
                     onClick={() => setShowAdvanced((v) => !v)}
-                    className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-medium text-slate-300 transition hover:text-white sm:px-5"
+                    className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-medium text-neutral-300 transition hover:text-white sm:px-5"
                     aria-expanded={showAdvanced}
                   >
                     <span className="flex items-center gap-2">
-                      <Settings2 className="h-3.5 w-3.5 text-purple-300" aria-hidden="true" />
+                      <Settings2 className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
                       Key Derivation Parameters (PBKDF2-SHA256)
                     </span>
-                    <span className="font-mono text-[11px] text-cyan-300">
+                    <span className="font-mono text-[11px] text-red-400">
                       {iterations.toLocaleString()} iterations
                     </span>
                   </button>
@@ -494,7 +494,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="grid grid-cols-1 gap-2.5 border-t border-slate-800/80 p-4 sm:grid-cols-3 sm:p-5">
+                        <div className="grid grid-cols-1 gap-2.5 border-t border-neutral-800/80 p-4 sm:grid-cols-3 sm:p-5">
                           {ITERATION_PRESETS.map((preset) => {
                             const selected = iterations === preset.value;
                             return (
@@ -505,19 +505,19 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                                 onClick={() => setIterations(preset.value)}
                                 className={`rounded-xl border p-3 text-left transition ${
                                   selected
-                                    ? 'border-cyan-400/60 bg-cyan-500/12'
-                                    : 'border-slate-700/70 bg-slate-900/50 hover:border-slate-600'
+                                    ? 'border-red-400/60 bg-red-500/12'
+                                    : 'border-neutral-700/70 bg-neutral-900/50 hover:border-neutral-600'
                                 }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="font-mono text-sm font-bold text-white">
                                     {preset.label}
                                   </span>
-                                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
+                                  <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-[10px] font-medium text-red-400">
                                     {preset.tag}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                                <p className="mt-1 text-[11px] leading-snug text-neutral-400">
                                   {preset.description}
                                 </p>
                               </button>
@@ -536,9 +536,9 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/12 p-3.5 text-sm text-rose-200"
+                    className="flex items-start gap-2.5 rounded-xl border border-red-500/80 bg-red-600/25 p-3.5 text-sm text-red-100"
                   >
-                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -568,7 +568,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                     <button
                       type="button"
                       onClick={() => abortRef.current?.abort()}
-                      className="btn-secondary rounded-xl px-5 py-3.5 text-sm font-medium text-rose-300"
+                      className="btn-secondary rounded-xl px-5 py-3.5 text-sm font-medium text-red-300"
                     >
                       Cancel
                     </button>
@@ -606,16 +606,16 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                   </div>
 
                   {/* Generated Password Display */}
-                  <div className="rounded-2xl border border-cyan-400/35 bg-slate-950/75 p-4 sm:p-5">
+                  <div className="rounded-2xl border border-red-400/35 bg-neutral-950/75 p-4 sm:p-5">
                     <div className="mb-2.5 flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                      <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
                         <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
                         {passwordMode === 'auto' ? 'Generated Encryption Password' : 'Your Encryption Password'}
                       </span>
                       <button
                         type="button"
                         onClick={() => setRevealResultPassword((v) => !v)}
-                        className="inline-flex items-center gap-1 text-xs text-slate-400 transition hover:text-white"
+                        className="inline-flex items-center gap-1 text-xs text-neutral-400 transition hover:text-white"
                       >
                         {revealResultPassword ? (
                           <>
@@ -632,7 +632,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                     </div>
 
                     <div className="flex flex-col gap-2.5 sm:flex-row">
-                      <div className="flex-1 overflow-x-auto rounded-xl border border-slate-700/80 bg-[#050816] px-4 py-3 font-mono text-sm font-semibold tracking-wider text-cyan-200 select-all sm:text-base">
+                      <div className="flex-1 overflow-x-auto rounded-xl border border-neutral-700/80 bg-[#080606] px-4 py-3 font-mono text-sm font-semibold tracking-wider text-red-300 select-all sm:text-base">
                         {revealResultPassword
                           ? activePassword
                           : '•'.repeat(Math.min(activePassword.length, 32))}
@@ -649,7 +649,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                           </>
                         ) : (
                           <>
-                            <Copy className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                            <Copy className="h-4 w-4 text-red-400" aria-hidden="true" />
                             Copy Password
                           </>
                         )}
@@ -669,46 +669,46 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                   </div>
 
                   {/* Output Summary & Hash */}
-                  <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-800 bg-slate-950/45 p-4 text-xs sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-3 rounded-2xl border border-neutral-800 bg-neutral-950/45 p-4 text-xs sm:grid-cols-4">
                     <div>
-                      <div className="text-slate-400">Encrypted File</div>
+                      <div className="text-neutral-400">Encrypted File</div>
                       <div className="mt-0.5 truncate font-mono font-medium text-white" title={result.encryptedFileName}>
                         {result.encryptedFileName}
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Original Size</div>
-                      <div className="mt-0.5 font-mono font-medium text-slate-200">
+                      <div className="text-neutral-400">Original Size</div>
+                      <div className="mt-0.5 font-mono font-medium text-neutral-200">
                         {formatBytes(result.originalSize)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Encrypted Size</div>
-                      <div className="mt-0.5 font-mono font-medium text-cyan-300">
+                      <div className="text-neutral-400">Encrypted Size</div>
+                      <div className="mt-0.5 font-mono font-medium text-red-400">
                         {formatBytes(result.encryptedSize)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Algorithm</div>
-                      <div className="mt-0.5 font-mono font-medium text-purple-300">
+                      <div className="text-neutral-400">Algorithm</div>
+                      <div className="mt-0.5 font-mono font-medium text-red-400">
                         AES-256-GCM
                       </div>
                     </div>
-                    <div className="col-span-2 sm:col-span-4 border-t border-slate-800/80 pt-3">
+                    <div className="col-span-2 sm:col-span-4 border-t border-neutral-800/80 pt-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-400">Original File SHA-256 (for verification after decrypting)</span>
+                        <span className="text-neutral-400">Original File SHA-256 (for verification after decrypting)</span>
                         {result.originalSha256.length === 64 && (
                           <button
                             type="button"
                             onClick={handleCopyHash}
-                            className="inline-flex items-center gap-1 text-[11px] text-cyan-300 hover:text-cyan-200"
+                            className="inline-flex items-center gap-1 text-[11px] text-red-400 hover:text-red-300"
                           >
                             {copiedHash ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                             {copiedHash ? 'Copied' : 'Copy'}
                           </button>
                         )}
                       </div>
-                      <div className="mt-1 break-all font-mono text-[11px] text-slate-300">
+                      <div className="mt-1 break-all font-mono text-[11px] text-neutral-300">
                         {result.originalSha256}
                       </div>
                     </div>
@@ -727,7 +727,7 @@ export function EncryptPanel({ onHistoryAdd }: EncryptPanelProps) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="btn-secondary flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-medium text-slate-200"
+                      className="btn-secondary flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-medium text-neutral-200"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
                       Encrypt Another File

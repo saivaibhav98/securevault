@@ -30,7 +30,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col text-slate-100">
+    <div className="flex min-h-screen flex-col text-neutral-100">
       <Navbar activeMode={activeMode} onNavigate={handleNavigate} />
 
       <main className="flex-1">
@@ -53,16 +53,16 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('encrypt')}
-                      className="glass-panel group rounded-3xl p-7 text-left transition hover:border-cyan-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      className="glass-panel group rounded-3xl p-7 text-left transition hover:border-red-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                     >
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/35 bg-cyan-500/12 text-cyan-300 transition group-hover:scale-105">
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/35 bg-red-500/12 text-red-400 transition group-hover:scale-105">
                         <Lock className="h-6 w-6" aria-hidden="true" />
                       </div>
                       <h3 className="text-xl font-bold text-white">Encrypt Dashboard</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                        Upload any file type, auto-generate a high-entropy password (or pick your own), and download a tamper-evident <span className="font-mono text-cyan-300">.svault</span> file.
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                        Upload any file type, auto-generate a high-entropy password (or pick your own), and download a tamper-evident <span className="font-mono text-red-400">.svault</span> file.
                       </p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300">
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-red-400">
                         Open Encryptor
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </span>
@@ -71,16 +71,16 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('decrypt')}
-                      className="glass-panel group rounded-3xl p-7 text-left transition hover:border-purple-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                      className="glass-panel group rounded-3xl p-7 text-left transition hover:border-red-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                     >
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/35 bg-purple-500/12 text-purple-300 transition group-hover:scale-105">
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/35 bg-red-500/12 text-red-400 transition group-hover:scale-105">
                         <Unlock className="h-6 w-6" aria-hidden="true" />
                       </div>
                       <h3 className="text-xl font-bold text-white">Decrypt Dashboard</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                        Drop in a <span className="font-mono text-purple-300">.svault</span> file from any device, enter the original password, verify authenticity, and restore the original file with its exact extension.
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                        Drop in a <span className="font-mono text-red-400">.svault</span> file from any device, enter the original password, verify authenticity, and restore the original file with its exact extension.
                       </p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-purple-300">
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-red-400">
                         Open Decryptor
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </span>

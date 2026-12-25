@@ -67,16 +67,16 @@ export function FileDropzone({
   const accentBorder =
     variant === 'encrypt'
       ? isDragging
-        ? 'border-cyan-400 bg-cyan-500/10 shadow-[0_0_32px_-8px_rgba(34,211,238,0.5)]'
-        : 'border-slate-700/80 hover:border-cyan-400/55 hover:bg-cyan-500/[0.04]'
+        ? 'border-red-400 bg-red-500/10 shadow-[0_0_32px_-8px_rgba(239,68,68,0.5)]'
+        : 'border-neutral-700/80 hover:border-red-400/55 hover:bg-red-500/[0.04]'
       : isDragging
-        ? 'border-purple-400 bg-purple-500/10 shadow-[0_0_32px_-8px_rgba(168,85,247,0.5)]'
-        : 'border-slate-700/80 hover:border-purple-400/55 hover:bg-purple-500/[0.04]';
+        ? 'border-red-400 bg-red-500/10 shadow-[0_0_32px_-8px_rgba(239,68,68,0.5)]'
+        : 'border-neutral-700/80 hover:border-red-400/55 hover:bg-red-500/[0.04]';
 
   const iconTint =
     variant === 'encrypt'
-      ? 'bg-cyan-500/12 text-cyan-300 border-cyan-400/30'
-      : 'bg-purple-500/12 text-purple-300 border-purple-400/30';
+      ? 'bg-red-500/12 text-red-400 border-red-400/30'
+      : 'bg-red-500/12 text-red-400 border-red-400/30';
 
   return (
     <div
@@ -94,7 +94,7 @@ export function FileDropzone({
           inputRef.current?.click();
         }
       }}
-      className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:px-10 sm:py-14 ${accentBorder} ${
+      className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 sm:px-10 sm:py-14 ${accentBorder} ${
         disabled ? 'cursor-not-allowed opacity-50' : ''
       }`}
     >
@@ -118,7 +118,7 @@ export function FileDropzone({
       </div>
 
       <p className="text-base font-semibold text-white sm:text-lg">{title}</p>
-      <p className="mt-1.5 max-w-md text-xs text-slate-400 sm:text-sm">{subtitle}</p>
+      <p className="mt-1.5 max-w-md text-xs text-neutral-400 sm:text-sm">{subtitle}</p>
 
       <button
         type="button"
@@ -129,11 +129,11 @@ export function FileDropzone({
         }}
         className="btn-secondary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium text-white"
       >
-        <FolderOpen className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+        <FolderOpen className="h-4 w-4 text-red-400" aria-hidden="true" />
         {buttonLabel}
       </button>
 
-      <p className="mt-4 font-mono text-[11px] text-slate-500">
+      <p className="mt-4 font-mono text-[11px] text-neutral-500">
         {variant === 'decrypt'
           ? 'Supports SecureVault (.svault) files — processed locally'
           : 'Any file type (PDF, DOCX, TXT, JPG, PNG, ZIP, MP4, etc.) — never uploaded'}
