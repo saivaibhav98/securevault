@@ -67,14 +67,14 @@ export function SecurityInfo() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-10 text-center">
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
+        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-red-400/30 bg-red-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-red-200">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           Cryptographic Specification
         </div>
         <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Security Information
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-neutral-400 sm:text-base">
           Transparent engineering standards. Zero obscure claims. Inspect every safeguard and benchmark key derivation speed directly on your own CPU.
         </p>
       </div>
@@ -82,32 +82,32 @@ export function SecurityInfo() {
       {/* Spec Cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="glass-subtle rounded-2xl p-5">
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/12 text-cyan-300">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/12 text-red-400">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
           <h3 className="text-base font-semibold text-white">Authenticated Cipher</h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Uses <code className="font-mono text-cyan-300">AES-256-GCM</code> with 128-bit authentication tags. Both confidentiality and tamper-detection are mathematically enforced on every metadata block and file chunk.
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+            Uses <code className="font-mono text-red-400">AES-256-GCM</code> with 128-bit authentication tags. Both confidentiality and tamper-detection are mathematically enforced on every metadata block and file chunk.
           </p>
         </div>
 
         <div className="glass-subtle rounded-2xl p-5">
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-500/12 text-blue-300">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-400/30 bg-neutral-500/12 text-neutral-300">
             <KeyRound className="h-5 w-5" aria-hidden="true" />
           </div>
           <h3 className="text-base font-semibold text-white">Hardened Key Derivation</h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Uses <code className="font-mono text-blue-300">PBKDF2-HMAC-SHA256</code> with a fresh 256-bit salt and 600,000+ rounds (OWASP recommended minimum), configurable up to 1,200,000 rounds in the Encrypt panel.
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+            Uses <code className="font-mono text-neutral-300">PBKDF2-HMAC-SHA256</code> with a fresh 256-bit salt and 600,000+ rounds (OWASP recommended minimum), configurable up to 1,200,000 rounds in the Encrypt panel.
           </p>
         </div>
 
         <div className="glass-subtle rounded-2xl p-5">
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/12 text-purple-300">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/12 text-red-400">
             <Cpu className="h-5 w-5" aria-hidden="true" />
           </div>
           <h3 className="text-base font-semibold text-white">Browser-Enforced Isolation</h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Production builds inject a strict Content-Security-Policy with <code className="font-mono text-purple-300">connect-src &apos;none&apos;</code> so the browser refuses all outbound API, WebSocket, or upload requests.
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+            Production builds inject a strict Content-Security-Policy with <code className="font-mono text-red-400">connect-src &apos;none&apos;</code> so the browser refuses all outbound API, WebSocket, or upload requests.
           </p>
         </div>
       </div>
@@ -117,10 +117,10 @@ export function SecurityInfo() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-white">
-              <Gauge className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+              <Gauge className="h-4 w-4 text-red-400" aria-hidden="true" />
               Live PBKDF2-SHA256 Performance Test
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400">
               Measure how fast this device derives a 256-bit key across SecureVault&apos;s iteration presets using an ephemeral dummy salt.
             </p>
           </div>
@@ -135,7 +135,7 @@ export function SecurityInfo() {
         </div>
 
         {benchError && (
-          <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/12 p-3 text-xs text-rose-200">
+          <div className="mt-4 rounded-xl border border-red-500/80 bg-red-600/25 p-3 text-xs text-red-100">
             {benchError}
           </div>
         )}
@@ -145,20 +145,20 @@ export function SecurityInfo() {
             {benchResults.map((row) => (
               <div
                 key={row.iterations}
-                className="rounded-xl border border-slate-700/70 bg-slate-950/60 p-4"
+                className="rounded-xl border border-neutral-700/70 bg-neutral-950/60 p-4"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-mono font-bold text-white">
                     {row.iterations.toLocaleString()}
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-cyan-300">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-red-400">
                     {row.label}
                   </span>
                 </div>
                 <div className="mt-2 font-mono text-2xl font-bold text-emerald-300">
                   {formatDuration(row.durationMs)}
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-400">
+                <div className="mt-0.5 text-[11px] text-neutral-400">
                   per key derivation on this device
                 </div>
               </div>
@@ -173,7 +173,7 @@ export function SecurityInfo() {
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-emerald-300">
             Enforced Security Properties
           </h3>
-          <ul className="space-y-2.5 text-xs leading-relaxed text-slate-300">
+          <ul className="space-y-2.5 text-xs leading-relaxed text-neutral-300">
             {GUARANTEES.map((item) => (
               <li key={item.text} className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
@@ -187,10 +187,10 @@ export function SecurityInfo() {
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-amber-300">
             Explicitly Excluded &amp; Honest Limits
           </h3>
-          <ul className="space-y-2.5 text-xs leading-relaxed text-slate-300">
+          <ul className="space-y-2.5 text-xs leading-relaxed text-neutral-300">
             {NON_GUARANTEES.map((item) => (
               <li key={item.text} className="flex items-start gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                 <span>{item.text}</span>
               </li>
             ))}

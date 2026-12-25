@@ -172,15 +172,15 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-purple-200">
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-red-400/30 bg-red-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-red-300">
             <Unlock className="h-3 w-3" aria-hidden="true" />
             Authenticated Decryption
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Decrypt a File
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Restore any <span className="font-mono text-purple-300">.svault</span> file using the original password. Tampering is automatically detected.
+          <p className="mt-1 text-sm text-neutral-400">
+            Restore any <span className="font-mono text-red-400">.svault</span> file using the original password. Tampering is automatically detected.
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-medium text-slate-200"
+            className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-medium text-neutral-200"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset
@@ -209,12 +209,12 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
         ) : (
           <div className="space-y-6">
             {/* Uploaded Encrypted File Info */}
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-700/70 bg-slate-950/55 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 rounded-2xl border border-neutral-700/70 bg-neutral-950/55 p-4 sm:flex-row sm:items-center">
               <div
                 className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border ${
                   headerInfo
                     ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300'
-                    : 'border-rose-400/35 bg-rose-500/12 text-rose-300'
+                    : 'border-red-400/35 bg-red-500/12 text-red-300'
                 }`}
               >
                 {headerInfo ? (
@@ -228,8 +228,8 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                 <div className="truncate text-sm font-semibold text-white sm:text-base" title={selectedFile.name}>
                   {selectedFile.name}
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-400">
-                  <span className="text-purple-300">{formatBytes(selectedFile.size)}</span>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-neutral-400">
+                  <span className="text-red-400">{formatBytes(selectedFile.size)}</span>
                   <span>·</span>
                   {headerInfo ? (
                     <span className="inline-flex items-center gap-1 text-emerald-300">
@@ -237,7 +237,7 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                       Valid SecureVault v{headerInfo.version} ({headerInfo.magic})
                     </span>
                   ) : (
-                    <span className="text-rose-300">Invalid Format</span>
+                    <span className="text-red-300">Invalid Format</span>
                   )}
                 </div>
               </div>
@@ -246,7 +246,7 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="btn-secondary shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-300"
+                  className="btn-secondary shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium text-neutral-300"
                 >
                   Change File
                 </button>
@@ -257,12 +257,12 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
             {parseError && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/12 p-4 text-sm text-rose-200"
+                className="flex items-start gap-2.5 rounded-xl border border-red-500/80 bg-red-600/25 p-4 text-sm text-red-100"
               >
-                <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+                <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
                 <div>
-                  <div className="font-semibold text-rose-100">Invalid Encrypted File</div>
-                  <p className="mt-0.5 text-xs text-rose-200/90 sm:text-sm">{parseError}</p>
+                  <div className="font-semibold text-white">Invalid Encrypted File</div>
+                  <p className="mt-0.5 text-xs text-red-100/90 sm:text-sm">{parseError}</p>
                 </div>
               </div>
             )}
@@ -270,32 +270,32 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
             {/* Container Crypto Metadata + Password Entry */}
             {headerInfo && !result && (
               <div className="space-y-5">
-                <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-800 bg-slate-950/45 p-4 text-xs sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 rounded-2xl border border-neutral-800 bg-neutral-950/45 p-4 text-xs sm:grid-cols-4">
                   <div>
-                    <div className="text-slate-400">Algorithm</div>
-                    <div className="mt-0.5 font-mono font-semibold text-cyan-300">
+                    <div className="text-neutral-400">Algorithm</div>
+                    <div className="mt-0.5 font-mono font-semibold text-red-400">
                       {headerInfo.algorithmName}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-400">Key Derivation</div>
-                    <div className="mt-0.5 font-mono font-semibold text-blue-300">
+                    <div className="text-neutral-400">Key Derivation</div>
+                    <div className="mt-0.5 font-mono font-semibold text-neutral-300">
                       {headerInfo.kdfName}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-400">PBKDF2 Rounds</div>
+                    <div className="text-neutral-400">PBKDF2 Rounds</div>
                     <div className="mt-0.5 font-mono font-semibold text-white">
                       {headerInfo.iterations.toLocaleString()}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-400">Chunks</div>
-                    <div className="mt-0.5 font-mono font-semibold text-purple-300">
+                    <div className="text-neutral-400">Chunks</div>
+                    <div className="mt-0.5 font-mono font-semibold text-red-400">
                       {headerInfo.totalChunks} × {formatBytes(headerInfo.chunkSize)}
                     </div>
                   </div>
-                  <div className="col-span-2 border-t border-slate-800/80 pt-2.5 text-[11px] text-slate-400 sm:col-span-4 flex items-center gap-2">
+                  <div className="col-span-2 border-t border-neutral-800/80 pt-2.5 text-[11px] text-neutral-400 sm:col-span-4 flex items-center gap-2">
                     <Lock className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                     Original filename, MIME type, and extension are encrypted inside this container and revealed only with the correct password.
                   </div>
@@ -312,9 +312,9 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                   <div>
                     <label
                       htmlFor="decrypt-password-input"
-                      className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300"
+                      className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-300"
                     >
-                      <KeyRound className="h-3.5 w-3.5 text-purple-300" aria-hidden="true" />
+                      <KeyRound className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
                       Original Encryption Password
                     </label>
                     <div className="relative">
@@ -330,13 +330,13 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                         placeholder="Paste or type the password used to encrypt this file"
                         autoComplete="off"
                         spellCheck={false}
-                        className="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 py-3.5 pl-4 pr-12 font-mono text-sm text-white placeholder-slate-500 transition focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400/25"
+                        className="w-full rounded-xl border border-neutral-700/80 bg-neutral-900/80 py-3.5 pl-4 pr-12 font-mono text-sm text-white placeholder-neutral-500 transition focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/25"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-neutral-400 transition hover:bg-neutral-800 hover:text-white"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -352,9 +352,9 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                   {error && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/12 p-3.5 text-sm font-medium text-rose-200"
+                      className="flex items-start gap-2.5 rounded-xl border border-red-500/80 bg-red-600/25 p-3.5 text-sm font-medium text-red-100"
                     >
-                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                       <span>{error}</span>
                     </div>
                   )}
@@ -382,7 +382,7 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                       <button
                         type="button"
                         onClick={() => abortRef.current?.abort()}
-                        className="btn-secondary rounded-xl px-5 py-3.5 text-sm font-medium text-rose-300"
+                        className="btn-secondary rounded-xl px-5 py-3.5 text-sm font-medium text-red-300"
                       >
                         Cancel
                       </button>
@@ -418,45 +418,45 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-800 bg-slate-950/45 p-4 text-xs sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-3 rounded-2xl border border-neutral-800 bg-neutral-950/45 p-4 text-xs sm:grid-cols-4">
                     <div className="col-span-2">
-                      <div className="text-slate-400">Restored Original Filename</div>
+                      <div className="text-neutral-400">Restored Original Filename</div>
                       <div className="mt-0.5 truncate font-mono text-sm font-semibold text-white" title={result.safeFileName}>
                         {result.safeFileName}
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Original Size</div>
-                      <div className="mt-0.5 font-mono font-semibold text-cyan-300">
+                      <div className="text-neutral-400">Original Size</div>
+                      <div className="mt-0.5 font-mono font-semibold text-red-400">
                         {formatBytes(result.restoredSize)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Extension</div>
-                      <div className="mt-0.5 font-mono font-semibold text-purple-300">
+                      <div className="text-neutral-400">Extension</div>
+                      <div className="mt-0.5 font-mono font-semibold text-red-400">
                         {result.metadata.ext || 'none'}
                       </div>
                     </div>
                     <div className="col-span-2 sm:col-span-2">
-                      <div className="text-slate-400">MIME Type</div>
-                      <div className="mt-0.5 truncate font-mono text-slate-300">
+                      <div className="text-neutral-400">MIME Type</div>
+                      <div className="mt-0.5 truncate font-mono text-neutral-300">
                         {result.safeMimeType}
                       </div>
                     </div>
                     <div className="col-span-2 sm:col-span-2">
-                      <div className="text-slate-400">Encrypted At (UTC)</div>
-                      <div className="mt-0.5 truncate font-mono text-slate-300">
+                      <div className="text-neutral-400">Encrypted At (UTC)</div>
+                      <div className="mt-0.5 truncate font-mono text-neutral-300">
                         {new Date(result.metadata.encryptedAt).toUTCString()}
                       </div>
                     </div>
-                    <div className="col-span-2 sm:col-span-4 border-t border-slate-800/80 pt-3">
+                    <div className="col-span-2 sm:col-span-4 border-t border-neutral-800/80 pt-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-400">Restored File SHA-256 Digest</span>
+                        <span className="text-neutral-400">Restored File SHA-256 Digest</span>
                         {result.restoredSha256.length === 64 && (
                           <button
                             type="button"
                             onClick={handleCopyHash}
-                            className="inline-flex items-center gap-1 text-[11px] text-cyan-300 hover:text-cyan-200"
+                            className="inline-flex items-center gap-1 text-[11px] text-red-400 hover:text-red-300"
                           >
                             {copiedHash ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                             {copiedHash ? 'Copied' : 'Copy'}
@@ -481,7 +481,7 @@ export function DecryptPanel({ onHistoryAdd }: DecryptPanelProps) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="btn-secondary flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-medium text-slate-200"
+                      className="btn-secondary flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-medium text-neutral-200"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
                       Decrypt Another File
